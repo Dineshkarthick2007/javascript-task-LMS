@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS - Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body data-theme="light">
+    <div id="alert-container"></div>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-brand">LMS Portal</div>
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="courses.html" class="nav-link">
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="assignments.html" class="nav-link">
+                        <span>Assignments</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link active">
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        <header class="top-nav">
+            <button class="menu-toggle">
+                <span>&#9776;</span>
+            </button>
+            <div class="page-title">
+                <h2>Profile</h2>
+            </div>
+            <div class="user-menu">
+                <label class="theme-switch-wrapper">
+                    <span style="margin-right: 8px; font-size: 0.9rem;">Theme</span>
+                    <div class="theme-switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="slider round"></span>
+                    </div>
+                </label>
+            </div>
+        </header>
+        <main class="main-content">
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div
+                        style="width: 100px; height: 100px; background: var(--primary-color); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; font-weight: bold;">
+                        <span id="profile-initials">JD</span>
+                    </div>
+                    <h2 id="profile-name-display">John Doe</h2>
+                    <p class="text-secondary">Student ID: 12345678</p>
+                </div>
+                <form id="profile-form">
+                    <div class="form-group">
+                        <label for="full-name">Full Name (Username)</label>
+                        <input type="text" id="full-name" value="John Doe" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" value="username@bitsathy.ac.in" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="major">Department</label>
+                        <input type="text" id="major" value="CSBS" disabled>
+                    </div>
+                    <div style="text-align: right; margin-top: 2rem;">
+                        <button type="button" id="edit-btn" class="btn btn-primary">Edit Profile</button>
+                        <div id="save-cancel-btns" style="display: none; gap: 10px; justify-content: flex-end;">
+                            <button type="button" id="cancel-btn" class="btn btn-secondary">Cancel</button>
+                            <button type="submit" id="save-btn" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="js/common.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/theme.js"></script>
+    <script>
+        // Inline quick fix to set initials
+        document.addEventListener('DOMContentLoaded', () => {
+            const name = localStorage.getItem('lms_username') || 'User';
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+            const el = document.getElementById('profile-initials');
+            if (el) el.textContent = initials;
+        });
+    </script>
+</body>
+
+</html>

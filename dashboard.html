@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-theme="light">
+    <div id="alert-container"></div>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-brand">LMS Portal</div>
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="courses.html" class="nav-link">
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="assignments.html" class="nav-link">
+                        <span>Assignments</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="profile.html" class="nav-link">
+                        <span>Profile</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="#" class="nav-link" id="logout-btn">
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+        <header class="top-nav">
+            <button class="menu-toggle">
+                <span>&#9776;</span>
+            </button>
+            <div class="page-title">
+                <h2>Dashboard</h2>
+            </div>
+            <div class="user-menu">
+                <label class="theme-switch-wrapper">
+                    <span style="margin-right: 8px; font-size: 0.9rem;">Theme</span>
+                    <div class="theme-switch">
+                        <input type="checkbox" id="theme-toggle">
+                        <span class="slider round"></span>
+                    </div>
+                </label>
+                <div class="user-profile">
+                    <div class="avatar"
+                        style="width: 32px; height: 32px; background: var(--primary-color); border-radius: 50%;"></div>
+                </div>
+            </div>
+        </header>
+        <main class="main-content">
+            <div id="stats-container" class="card-grid">
+            </div>
+            <div class="grid-2-col"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.5rem;">
+                <div class="card">
+                    <h3 class="mb-4">Recent Courses</h3>
+                    <div id="recent-courses-list" class="list-container" style="border: none; box-shadow: none;">
+                    </div>
+                    <a href="courses.html" class="btn btn-secondary btn-sm mt-4">View All Courses</a>
+                </div>
+                <div class="card">
+                    <h3 class="mb-4">Upcoming Assignments</h3>
+                    <div id="upcoming-assignments-list" class="list-container" style="border: none; box-shadow: none;">
+                    </div>
+                    <a href="assignments.html" class="btn btn-secondary btn-sm mt-4">View All Assignments</a>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/common.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/theme.js"></script>
+</body>
+</html>
